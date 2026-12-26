@@ -929,67 +929,7 @@
           transform:none
       }
   }
-  @media print {
-      .topbar,.hero-actions,.hero-tags,.art,.progress {
-          display:none!important
-      }
-      .hero {
-          min-height:auto;
-          padding:55px 0 25px
-      }
-      .section {
-          padding:35px 0
-      }
-      .section-heading {
-          font-size:34px
-      }
-      .project {
-          break-inside:avoid;
-          box-shadow:none;
-          border:1px solid #ddd;
-          margin-bottom:20px
-      }
-      .project-head {
-          display:block;
-          min-height:auto
-      }
-      .project-copy {
-          padding:25px 28px
-      }
-      .project-body {
-          padding:0 28px 25px
-      }
-      .contact {
-          padding:35px 0;
-          background:#fff;
-          color:#111
-      }
-      .contact p {
-          color:#666
-      }
-      .footer {
-          background:#fff;
-          color:#555
-      }
-      .reveal {
-          opacity:1!important;
-          transform:none!important
-      }
-      .experience,.cap-card,.side-info {
-          background:#f6f6f6
-      }
-      .current {
-          background:#eee;
-          color:#111
-      }
-      .current p {
-          color:#444
-      }
-      body {
-          print-color-adjust:exact;
-          -webkit-print-color-adjust:exact
-      }
-  }
+  
    /* Project diorama images: self-contained WebP data URI, no external assets. */
 .art.ms, .art.crm, .art.admin {
     background: #f5f5f7;
@@ -1017,10 +957,466 @@
 @media (prefers-reduced-motion: reduce) {
     .project-illustration { transition: none; }
 }
-@media print {
-    .art { display: flex !important; min-height: 210px; }
-    .project-illustration { min-height: 210px; max-height: 250px; object-fit: contain; }
-}
+
+
+  /* A4 pagination: cover, competencies, three projects, experience, career/contact. */
+  @media print {
+      @page {
+          size: A4 portrait;
+          margin: 12mm;
+      }
+
+      html, body {
+          margin: 0;
+          padding: 0;
+          background: #fff;
+          color: #1d1d1f;
+          font-size: 10pt;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+      }
+
+      html {
+          scroll-behavior: auto;
+      }
+
+      .topbar, .progress, .hero-actions, .hero-tags, .menu-toggle, .print {
+          display: none !important;
+      }
+
+      *, *::before, *::after {
+          animation: none !important;
+          transition: none !important;
+          box-shadow: none !important;
+      }
+
+      .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+      }
+
+      .container {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+      }
+
+      .hero, .section, .contact {
+          padding: 0 !important;
+          min-height: 0;
+          background: #fff;
+          overflow: visible;
+      }
+
+      .hero::after {
+          display: none;
+      }
+
+      #home, #about, #experience {
+          break-after: page;
+          page-break-after: always;
+          break-inside: avoid;
+          page-break-inside: avoid;
+      }
+
+      #home {
+          display: flex;
+          align-items: center;
+          min-height: 245mm;
+      }
+
+      .hero h1 {
+          font-size: 31pt;
+          line-height: 1.3;
+          margin: 7mm 0;
+          letter-spacing: -0.06em;
+      }
+
+      .gradient-text {
+          background: none;
+          color: #0066cc;
+          -webkit-text-fill-color: #0066cc;
+      }
+
+      .hero .intro, .section-lead {
+          font-size: 11pt;
+          line-height: 1.7;
+          max-width: none;
+      }
+
+      .section-header {
+          margin-bottom: 6mm;
+      }
+
+      .section-heading {
+          font-size: 23pt;
+          line-height: 1.25;
+          margin: 3mm 0;
+      }
+
+      .label, .eyebrow {
+          font-size: 8pt;
+      }
+
+      .competency-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 4mm;
+      }
+
+      .cap-card {
+          padding: 6mm;
+          min-height: 0;
+          border-radius: 4mm;
+          break-inside: avoid;
+          page-break-inside: avoid;
+      }
+
+      .cap-card .num {
+          font-size: 7.5pt;
+          margin-bottom: 4mm;
+      }
+
+      .cap-card h3 {
+          font-size: 14pt;
+          margin: 0 0 3mm;
+          line-height: 1.4;
+      }
+
+      .cap-card p {
+          font-size: 9.5pt;
+          line-height: 1.65;
+      }
+
+      .journey {
+          margin-top: 5mm;
+          padding: 5mm 6mm;
+          grid-template-columns: 35mm minmax(0, 1fr);
+          gap: 5mm;
+          border-radius: 4mm;
+          break-inside: avoid;
+          page-break-inside: avoid;
+      }
+
+      .journey p {
+          font-size: 11pt;
+          line-height: 1.6;
+      }
+
+      .projects-intro {
+          margin-bottom: 5mm;
+          text-align: left;
+          break-after: avoid;
+          page-break-after: avoid;
+      }
+
+      .projects-intro .section-heading {
+          font-size: 20pt;
+      }
+
+      .projects-intro .section-lead {
+          font-size: 9pt;
+          margin: 2mm 0 0;
+      }
+
+      .project {
+          border: 0.25mm solid #ddd;
+          border-radius: 4mm;
+          margin: 0;
+          overflow: visible;
+          break-inside: avoid;
+          page-break-inside: avoid;
+          break-after: page;
+          page-break-after: always;
+      }
+
+      .project + .project {
+          break-before: page;
+          page-break-before: always;
+      }
+
+      .project-head {
+          display: grid;
+          grid-template-columns: 1.15fr 0.85fr;
+          min-height: 0;
+      }
+
+      .project-copy {
+          padding: 5mm;
+      }
+
+      .project-index {
+          font-size: 8pt;
+      }
+
+      .project h3 {
+          font-size: 18pt;
+          line-height: 1.3;
+          margin: 3mm 0;
+      }
+
+      .project-desc {
+          font-size: 9pt;
+          line-height: 1.6;
+          margin: 0 0 3mm;
+      }
+
+      .role {
+          display: block;
+          font-size: 8pt;
+          padding: 2mm 3mm;
+          border-radius: 2mm;
+      }
+
+      .art {
+          display: flex !important;
+          min-height: 0 !important;
+          padding: 3mm !important;
+          overflow: hidden;
+          border-radius: 0 4mm 0 0;
+      }
+
+      .project-illustration {
+          width: 100%;
+          height: 46mm;
+          min-height: 0;
+          max-height: 46mm;
+          object-fit: contain;
+          transform: none !important;
+      }
+
+      .project-body {
+          padding: 0 5mm 5mm;
+      }
+
+      .project-detail-grid {
+          display: grid;
+          grid-template-columns: 1fr 1.2fr;
+          gap: 5mm;
+          padding: 4mm 0;
+      }
+
+      .detail-heading {
+          font-size: 8pt;
+          margin-bottom: 2mm;
+          break-after: avoid;
+      }
+
+      .detail-text {
+          font-size: 9pt;
+          line-height: 1.65;
+      }
+
+      .task-list li {
+          font-size: 9pt;
+          line-height: 1.6;
+          padding: 0 0 2mm 4mm;
+      }
+
+      .task-list li::before {
+          top: 1.8mm;
+          width: 1mm;
+          height: 1mm;
+      }
+
+      .change-box {
+          padding: 3mm 4mm;
+          border-radius: 3mm;
+      }
+
+      .change-head, .change-row {
+          grid-template-columns: 0.8fr 1fr 5mm 1.2fr;
+          gap: 2mm;
+      }
+
+      .change-head {
+          font-size: 7.5pt;
+          padding-bottom: 2mm;
+      }
+
+      .change-row {
+          font-size: 8.5pt;
+          line-height: 1.5;
+          padding: 2.5mm 0;
+      }
+
+      .outcome {
+          margin-top: 4mm;
+          padding: 3mm 4mm;
+      }
+
+      .outcome strong {
+          font-size: 8pt;
+          margin-bottom: 2mm;
+      }
+
+      .outcome p {
+          font-size: 9pt;
+          line-height: 1.6;
+      }
+
+      .experience-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 3mm;
+      }
+
+      .experience {
+          padding: 4mm;
+          min-height: 0;
+          background: #f5f5f7;
+          border-radius: 3mm;
+      }
+
+      .experience .icon {
+          font-size: 12pt;
+      }
+
+      .experience h3 {
+          font-size: 11pt;
+          margin: 2mm 0;
+      }
+
+      .experience p {
+          font-size: 9pt;
+          line-height: 1.6;
+      }
+
+      .current {
+          margin-top: 4mm;
+          padding: 4mm;
+          grid-template-columns: 35mm minmax(0, 1fr);
+          gap: 4mm;
+          border-radius: 3mm;
+      }
+
+      .current p {
+          font-size: 9pt;
+          line-height: 1.6;
+      }
+
+      #career {
+          break-inside: avoid;
+          page-break-inside: avoid;
+      }
+
+      #career .section-header {
+          margin-bottom: 4mm;
+      }
+
+      #career .section-heading {
+          font-size: 20pt;
+      }
+
+      .career-wrap {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6mm;
+      }
+
+      .career-item {
+          padding: 3mm 0;
+      }
+
+      .career-item .period {
+          font-size: 7.5pt;
+          margin-bottom: 1mm;
+      }
+
+      .career-item h3 {
+          font-size: 10pt;
+          margin-bottom: 2mm;
+      }
+
+      .career-item p, .side-info p {
+          font-size: 8.5pt;
+          line-height: 1.6;
+      }
+
+      .side-info {
+          padding: 4mm;
+          border-radius: 3mm;
+      }
+
+      .side-info h3 {
+          font-size: 12pt;
+          margin-bottom: 3mm;
+      }
+
+      .side-info .subheading {
+          font-size: 7.5pt;
+          margin: 3mm 0 2mm;
+      }
+
+      .side-info p {
+          margin-bottom: 2mm;
+      }
+
+      .skills {
+          gap: 1.5mm;
+      }
+
+      .skills span {
+          font-size: 7.5pt;
+          padding: 1.5mm 2mm;
+      }
+
+      #contact {
+          margin-top: 6mm;
+          break-inside: avoid;
+          page-break-inside: avoid;
+          color: #1d1d1f;
+      }
+
+      .contact h2 {
+          font-size: 16pt;
+          line-height: 1.35;
+          margin: 2mm 0;
+      }
+
+      .contact p {
+          font-size: 9pt;
+          line-height: 1.6;
+          margin: 2mm 0;
+          color: #555;
+      }
+
+      .secondary-contact {
+          display: block;
+          font-size: 9pt;
+          margin-top: 3mm;
+          color: #333;
+      }
+
+      .footer {
+          padding: 3mm 0 0;
+          margin-top: 4mm;
+          border-top: 0.25mm solid #ddd;
+          background: #fff;
+          color: #555;
+          break-inside: avoid;
+      }
+
+      .footer-inner {
+          flex-direction: row;
+          font-size: 7pt;
+      }
+
+      .footer a {
+          display: none;
+      }
+
+      .cap-card, .journey, .project-head, .project-detail-grid,
+      .change-box, .change-row, .outcome, .experience,
+      .current, .career-item, .side-info {
+          break-inside: avoid;
+          page-break-inside: avoid;
+      }
+
+      img {
+          break-inside: avoid;
+      }
+  }
   </style>
    <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 </head>
@@ -1680,7 +2076,7 @@
       <div class="career-list reveal">
        <div class="career-item">
         <div class="period">
-         2026.06. — 현재
+         2026.06. — 2026.12.
         </div>
         <h3>
          사단법인 위드헤브론 · 매니저
@@ -1777,6 +2173,9 @@
        <p>
         Tableau Bootcamp: Prep Builder (2026.09.)
        </p>
+       <p>
+        Tableau Bootcamp 고급편 (2026.12.)
+       </p>
       </aside>
      </div>
     </div>
@@ -1830,7 +2229,20 @@
       const prog = document.getElementById('progress');
       btn.addEventListener('click', () => { const open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); btn.textContent = open ? '×' : '☰'; });
       nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }));
-      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      const printButton = document.getElementById('printBtn');
+      printButton.addEventListener('click', async () => {
+          printButton.disabled = true;
+          try {
+              // Wait for fonts and embedded illustrations before opening print preview.
+              await document.fonts.ready;
+              await Promise.all(Array.from(document.images, image =>
+                  image.decode().catch(() => undefined)
+              ));
+              window.print();
+          } finally {
+              printButton.disabled = false;
+          }
+      });
       document.getElementById('year').textContent = String(new Date().getFullYear());
       const update = () => { const max = document.documentElement.scrollHeight - innerHeight; prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%'; };
       addEventListener('scroll', update, { passive: true });
