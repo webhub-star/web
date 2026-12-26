@@ -2230,18 +2230,8 @@
       btn.addEventListener('click', () => { const open = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); btn.textContent = open ? '×' : '☰'; });
       nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰'; }));
       const printButton = document.getElementById('printBtn');
-      printButton.addEventListener('click', async () => {
-          printButton.disabled = true;
-          try {
-              // Wait for fonts and embedded illustrations before opening print preview.
-              await document.fonts.ready;
-              await Promise.all(Array.from(document.images, image =>
-                  image.decode().catch(() => undefined)
-              ));
-              window.print();
-          } finally {
-              printButton.disabled = false;
-          }
+      printButton.addEventListener('click', () => {
+          window.print();
       });
       document.getElementById('year').textContent = String(new Date().getFullYear());
       const update = () => { const max = document.documentElement.scrollHeight - innerHeight; prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%'; };
